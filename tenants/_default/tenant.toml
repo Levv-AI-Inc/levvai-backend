@@ -1,0 +1,90 @@
+# The general tenant configuration: what a new enterprise company starts from.
+# A tenant's own pack (tenants/<key>/tenant.toml) copies this file and changes
+# what is different for that company. Every key here is optional; anything
+# left out falls back to the product's defaults (apps/tenancy/catalog.py and
+# apps/tenancy/services.py POLICY_DEFAULTS).
+
+[tenant]
+name = "Levv"
+schema = "default"
+domains = []
+
+[profile]
+display_name = "Levv"
+short_mark = "L"
+tagline = "External workforce management"
+skin = "default"
+locale = "en-US"
+timezone = "America/New_York"
+currency = "USD"
+
+[modules]
+job_postings = true
+sows = true
+timesheets = true
+supplier_portal = true
+worker_pages = true
+nova = true
+onboarding = true
+supplier_invoices = true
+shift_cover = false
+fieldglass = false
+
+[terms]
+# Leave empty to use the product's words.
+
+[[roles]]
+base_role = "admin"
+name = "System Admin"
+fields = { rates = true, hours = true, answers = true, documents = true }
+menu = [
+  { key = "home" }, { key = "inbox" }, { key = "job_postings" }, { key = "work_orders" }, { key = "sows" },
+  { key = "workers" }, { key = "timesheets" }, { key = "expenses" }, { key = "suppliers" }, { key = "invoices" }, { key = "settings" },
+]
+
+[[roles]]
+base_role = "manager"
+name = "Program Manager (PMO)"
+permissions = { shifts = { scope = "all", actions = ["view", "create", "change", "decide", "close"] }, workers = { scope = "all", actions = ["view", "change"] }, suppliers = { scope = "all", actions = ["view", "change"] }, invoices = { scope = "all", actions = ["view", "decide"] } }
+fields = { rates = true, hours = true, answers = true, documents = false }
+menu = [
+  { key = "home" }, { key = "inbox" }, { key = "job_postings" }, { key = "work_orders" }, { key = "sows" },
+  { key = "workers" }, { key = "suppliers" }, { key = "invoices" },
+]
+
+[[roles]]
+base_role = "business"
+name = "Hiring manager"
+permissions = { shifts = { scope = "sites", actions = ["view", "create", "close"] }, workers = { scope = "all", actions = ["view"] } }
+fields = { rates = false, hours = false, answers = false, documents = false }
+menu = [{ key = "home" }, { key = "inbox" }, { key = "job_postings" }, { key = "work_orders" }, { key = "workers" }]
+
+[[roles]]
+base_role = "finance"
+name = "Finance User"
+permissions = { invoices = { scope = "all", actions = ["view", "decide"] }, suppliers = { scope = "all", actions = ["view"] } }
+fields = { rates = true, hours = true, answers = false, documents = false }
+menu = [{ key = "home" }, { key = "inbox" }, { key = "invoices" }, { key = "suppliers" }]
+
+[[roles]]
+base_role = "supplier"
+name = "Supplier User"
+permissions = { shifts = { scope = "supplier", actions = ["view", "change"] }, workers = { scope = "supplier", actions = ["view", "create", "change"] } }
+fields = { rates = true, hours = false, answers = false, documents = true }
+menu = [{ key = "home" }, { key = "inbox" }, { key = "job_postings" }, { key = "work_orders" }, { key = "workers" }, { key = "invoices" }]
+
+[[roles]]
+base_role = "viewer"
+name = "Read Only"
+permissions = { workers = { scope = "all", actions = ["view"] }, suppliers = { scope = "all", actions = ["view"] } }
+menu = [{ key = "home" }, { key = "job_postings" }, { key = "work_orders" }, { key = "workers" }]
+
+[[worker_types]]
+key = "contractor"
+name = "Contractor"
+own_staff = false
+
+[[worker_types]]
+key = "employee"
+name = "Employee"
+own_staff = true

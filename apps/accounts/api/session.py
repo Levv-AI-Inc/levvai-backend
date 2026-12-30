@@ -8,6 +8,7 @@ from apps.accounts.profile import (
     build_worker_profile_metadata,
     build_worker_session_metadata,
     get_active_worker_profile,
+    worker_home_from_metadata,
 )
 from apps.accounts.session_scope import is_session_bound_to_tenant
 from apps.common.permissions import get_active_tenant_membership
@@ -60,7 +61,7 @@ class SessionStatusView(APIView):
                             "first_name": request.user.first_name,
                             "last_name": request.user.last_name,
                         },
-                        "profile": build_worker_profile_metadata(),
+                        "profile": build_worker_profile_metadata(worker_home_from_metadata(worker)),
                         "worker": worker,
                     },
                     status=status.HTTP_200_OK,

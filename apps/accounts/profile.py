@@ -10,6 +10,8 @@ PROFILE_WORKER = "worker"
 DEFAULT_APP_HOME_PATH = "/home"
 WORKER_HOME_PATH = "/external/act-as-worker/timesheet"
 WORKER_PROFILE_ROOT = "/external/act-as-worker"
+# The worker portal for shift-cover workers (ONB-03).
+WORKER_PORTAL_ROOT = "/worker"
 SESSION_WORKER_ENGAGEMENT_ID_KEY = "worker_engagement_id"
 
 NON_WORKER_TENANT_ROLES = (
@@ -33,6 +35,10 @@ def profile_type_for_membership(membership):
 
 def default_home_for_profile(profile_type, fallback=DEFAULT_APP_HOME_PATH):
     if profile_type == PROFILE_WORKER:
+        # A shift-cover worker's home is the worker portal; every other
+        # worker keeps the timesheet page.
+        if fallback == WORKER_PORTAL_ROOT or fallback.startswith(f"{WORKER_PORTAL_ROOT}/"):
+            return fallback
         return WORKER_HOME_PATH
     return fallback
 
@@ -40,7 +46,9 @@ def default_home_for_profile(profile_type, fallback=DEFAULT_APP_HOME_PATH):
 def is_frontend_path_allowed_for_profile(profile_type, path):
     parsed_path = urlparse(path or "").path
     if profile_type == PROFILE_WORKER:
-        return parsed_path == WORKER_HOME_PATH
+        return parsed_path == WORKER_HOME_PATH or (
+            parsed_path == WORKER_PORTAL_ROOT or parsed_path.startswith(f"{WORKER_PORTAL_ROOT}/")
+        )
     return not (
         parsed_path == WORKER_PROFILE_ROOT
         or parsed_path.startswith(f"{WORKER_PROFILE_ROOT}/")
@@ -130,8 +138,21 @@ def serialize_worker_engagement(engagement):
         "role_name": engagement.role_name,
         "start_date": engagement.start_date.isoformat() if engagement.start_date else None,
         "end_date": engagement.end_date.isoformat() if engagement.end_date else None,
-        "home_path": WORKER_HOME_PATH,
+        "worker_record_id": getattr(engagement, "worker_record_id", None),
+        "home_path": home_path_for_engagement(engagement),
     }
+
+
+def home_path_for_engagement(engagement):
+    if engagement and getattr(engagement, "engagement_type", None) == WorkerEngagement.TYPE_SHIFT_COVER:
+        return WORKER_PORTAL_ROOT
+    return WORKER_HOME_PATH
+
+
+def worker_home_from_metadata(worker_metadata):
+    """The home of the engagement build_worker_session_metadata chose."""
+    active = (worker_metadata or {}).get("active_engagement") or {}
+    return active.get("home_path") or WORKER_HOME_PATH
 
 
 def get_current_worker_engagement(request, worker_profile):
@@ -156,13 +177,13 @@ def set_current_worker_engagement(request, engagement):
         request.session.modified = True
 
 
-def build_worker_profile_metadata():
+def build_worker_profile_metadata(home_path=WORKER_HOME_PATH):
     return {
         "type": PROFILE_WORKER,
         "profile_type": PROFILE_WORKER,
-        "default_home": WORKER_HOME_PATH,
-        "home_path": WORKER_HOME_PATH,
-        "allowed_frontend_paths": [WORKER_HOME_PATH],
+        "default_home": home_path,
+        "home_path": home_path,
+        "allowed_frontend_paths": [home_path],
         "is_worker": True,
         "is_supplier": False,
         "is_internal": False,

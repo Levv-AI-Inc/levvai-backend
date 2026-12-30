@@ -1,0 +1,369 @@
+# The sample day (screens 03 and 04): what is on the Scheduling page when the
+# team opens it. Times are relative to the moment the seed runs ("the anchor"),
+# which stands for 11:52 on the screens. Today's times are written as offsets
+# from it ("-4h52m" is 07:00 on the screens), so the day lands the same way
+# whenever the reset runs. Reset in the morning for the screens' own clock.
+#   start = "+2h08m"  two hours and eight minutes from now
+#   start = "+18d 07:00"  07:00 in 18 days
+# state: new | back | asked | with_supplier | filled
+# worker keys are "First Last" from workers.toml.
+
+# --- Needs someone ---------------------------------------------------------------------------
+
+# The story's shift: Kipling House, today, 8 hours, needs medication training.
+[[shifts]]
+number = 412
+site = "SITE-001"
+start = "+2h08m"
+hours = 8
+reason = "sick_call"
+requested_by = "amara.okafor@clt.levvai.test"
+requested_at = "-2m"
+note = "Regular staff called in sick at 11:30."
+state = "new"
+
+[[shifts]]
+number = 416
+site = "SITE-002"
+start = "+27h08m"
+hours = 8
+reason = "vacancy"
+requested_by = "ruth.adeyemi@clt.levvai.test"
+requested_at = "-1h05m"
+state = "back"
+worker = "Dana Reyes"
+by = "tom.becker@clt.levvai.test"
+at = "-21m"
+
+# More than 14 days away: the button reads Assign (SHF-13).
+[[shifts]]
+number = 415
+site = "SITE-002"
+start = "+18d 07:00"
+hours = 8
+reason = "training_cover"
+requested_by = "ruth.adeyemi@clt.levvai.test"
+requested_at = "-1h37m"
+state = "new"
+
+[[shifts]]
+number = 413
+site = "SITE-003"
+start = "+11h08m"
+hours = 8
+reason = "extra_support"
+requested_by = "amara.okafor@clt.levvai.test"
+requested_at = "-40m"
+state = "asked"
+worker = "Sam Tran"
+by = "tom.becker@clt.levvai.test"
+at = "-8m"
+answer_by = "+22m"
+
+[[shifts]]
+number = 414
+site = "SITE-004"
+start = "+20h38m"
+hours = 8
+reason = "sick_call"
+requested_by = "michael.okoro@clt.levvai.test"
+requested_at = "-30m"
+state = "with_supplier"
+supplier = "SUP-00033"
+by = "tom.becker@clt.levvai.test"
+at = "-9m"
+
+# --- Filled today ----------------------------------------------------------------------------
+
+# Overnight, while scheduling was closed: Levv sent each straight to the site's
+# usual agency (SHF-41).
+[[shifts]]
+number = 409
+site = "SITE-001"
+start = "-4h52m"   # 07:00 on the screens
+hours = 8
+requested_by = "amara.okafor@clt.levvai.test"
+requested_at = "-9h42m"
+state = "filled"
+worker = "Grace Lee"
+supplier = "SUP-00031"
+after_hours = true
+at = "-9h42m"
+filled_at = "-9h28m"
+
+[[shifts]]
+number = 410
+site = "SITE-003"
+start = "-5h52m"   # 06:00 on the screens
+hours = 8
+requested_by = "amara.okafor@clt.levvai.test"
+requested_at = "-7h12m"
+state = "filled"
+worker = "Ivan Petrov"
+supplier = "SUP-00032"
+after_hours = true
+at = "-7h12m"
+filled_at = "-6h50m"
+
+[[shifts]]
+number = 411
+site = "SITE-004"
+start = "-3h22m"   # 08:30 on the screens
+hours = 8
+requested_by = "michael.okoro@clt.levvai.test"
+requested_at = "-5h37m"
+state = "filled"
+worker = "Tara Singh"
+supplier = "SUP-00033"
+after_hours = true
+at = "-5h37m"
+filled_at = "-5h11m"
+
+[[shifts]]
+number = 404
+site = "SITE-002"
+start = "-5h52m"   # 06:00 on the screens
+hours = 8
+requested_by = "ruth.adeyemi@clt.levvai.test"
+requested_at = "-1d"
+state = "filled"
+via = "assigned_from_yes"
+worker = "Ben Carter"
+by = "jessica.alvarez@clt.levvai.test"
+at = "-23h"
+filled_at = "-22h30m"
+
+# Booked 16 days ago, more than 14 days ahead: assigned without asking.
+[[shifts]]
+number = 401
+site = "SITE-003"
+start = "+3h08m"   # 15:00 on the screens
+hours = 8
+requested_by = "amara.okafor@clt.levvai.test"
+requested_at = "-16d"
+state = "filled"
+via = "assigned"
+worker = "Nina Brooks"
+by = "tom.becker@clt.levvai.test"
+at = "-16d"
+
+[[shifts]]
+number = 402
+site = "SITE-001"
+start = "-5h52m"   # 06:00 on the screens
+hours = 8
+requested_by = "amara.okafor@clt.levvai.test"
+requested_at = "-3d"
+state = "filled"
+via = "assigned"
+worker = "Kwame Mensah"
+by = "ravi.menon@clt.levvai.test"
+at = "-3d"
+
+[[shifts]]
+number = 403
+site = "SITE-002"
+start = "-4h52m"   # 07:00 on the screens
+hours = 6
+requested_by = "ruth.adeyemi@clt.levvai.test"
+requested_at = "-2d"
+state = "filled"
+via = "accepted"
+worker = "Elena Rossi"
+by = "chloe.tremblay@clt.levvai.test"
+at = "-2d"
+
+[[shifts]]
+number = 405
+site = "SITE-003"
+start = "+1h08m"   # 13:00 on the screens
+hours = 8
+requested_by = "amara.okafor@clt.levvai.test"
+requested_at = "-2d"
+state = "filled"
+via = "accepted"
+worker = "Marcus Lee"
+by = "tom.becker@clt.levvai.test"
+at = "-2d"
+
+[[shifts]]
+number = 406
+site = "SITE-004"
+start = "-3h22m"   # 08:30 on the screens
+hours = 5
+requested_by = "michael.okoro@clt.levvai.test"
+requested_at = "-4d"
+state = "filled"
+worker = "Ben Okoye"
+supplier = "SUP-00033"
+by = "ravi.menon@clt.levvai.test"
+at = "-4d"
+filled_at = "-4d"
+
+[[shifts]]
+number = 407
+site = "SITE-001"
+start = "-5h52m"   # 06:00 on the screens
+hours = 8
+requested_by = "amara.okafor@clt.levvai.test"
+requested_at = "-2d"
+state = "filled"
+worker = "Raj Patel"
+supplier = "SUP-00031"
+by = "jessica.alvarez@clt.levvai.test"
+at = "-2d"
+filled_at = "-2d"
+
+[[shifts]]
+number = 408
+site = "SITE-002"
+start = "-4h52m"   # 07:00 on the screens
+hours = 7
+requested_by = "ruth.adeyemi@clt.levvai.test"
+requested_at = "-3d"
+state = "filled"
+worker = "Olivia Grant"
+supplier = "SUP-00032"
+by = "chloe.tremblay@clt.levvai.test"
+at = "-3d"
+filled_at = "-3d"
+
+[[shifts]]
+number = 396
+site = "SITE-003"
+start = "-4h52m"   # 07:00 on the screens
+hours = 7
+requested_by = "amara.okafor@clt.levvai.test"
+requested_at = "-5d"
+state = "filled"
+worker = "Liam O'Brien"
+supplier = "SUP-00032"
+by = "tom.becker@clt.levvai.test"
+at = "-5d"
+filled_at = "-5d"
+
+[[shifts]]
+number = 397
+site = "SITE-004"
+start = "-3h22m"   # 08:30 on the screens
+hours = 5
+requested_by = "michael.okoro@clt.levvai.test"
+requested_at = "-5d"
+state = "filled"
+worker = "Ana Costa"
+supplier = "SUP-00034"
+by = "ravi.menon@clt.levvai.test"
+at = "-5d"
+filled_at = "-5d"
+
+[[shifts]]
+number = 398
+site = "SITE-001"
+start = "-5h52m"   # 06:00 on the screens
+hours = 7
+requested_by = "amara.okafor@clt.levvai.test"
+requested_at = "-6d"
+state = "filled"
+worker = "Peter Walsh"
+supplier = "SUP-00034"
+by = "jessica.alvarez@clt.levvai.test"
+at = "-6d"
+filled_at = "-6d"
+
+[[shifts]]
+number = 399
+site = "SITE-002"
+start = "-5h52m"   # 06:00 on the screens
+hours = 7
+requested_by = "ruth.adeyemi@clt.levvai.test"
+requested_at = "-6d"
+state = "filled"
+worker = "Ethan Wood"
+supplier = "SUP-00032"
+by = "chloe.tremblay@clt.levvai.test"
+at = "-6d"
+filled_at = "-6d"
+
+[[shifts]]
+number = 400
+site = "SITE-003"
+start = "-4h52m"   # 07:00 on the screens
+hours = 6
+requested_by = "amara.okafor@clt.levvai.test"
+requested_at = "-7d"
+state = "filled"
+worker = "Ivy Chen"
+supplier = "SUP-00031"
+by = "tom.becker@clt.levvai.test"
+at = "-7d"
+filled_at = "-7d"
+
+[[shifts]]
+number = 395
+site = "SITE-004"
+start = "-3h22m"   # 08:30 on the screens
+hours = 5
+requested_by = "michael.okoro@clt.levvai.test"
+requested_at = "-7d"
+state = "filled"
+via = "assigned"
+worker = "Daniel Osei"
+by = "ravi.menon@clt.levvai.test"
+at = "-7d"
+
+[[shifts]]
+number = 394
+site = "SITE-002"
+start = "-4h52m"   # 07:00 on the screens
+hours = 6
+requested_by = "ruth.adeyemi@clt.levvai.test"
+requested_at = "-8d"
+state = "filled"
+worker = "Chris Murphy"
+supplier = "SUP-00034"
+by = "ravi.menon@clt.levvai.test"
+at = "-8d"
+filled_at = "-8d"
+
+# --- Coming shifts, for the worker portal ------------------------------------------------------
+
+[[shifts]]
+number = 420
+site = "SITE-001"
+start = "+2d 07:00"
+hours = 8
+requested_by = "amara.okafor@clt.levvai.test"
+requested_at = "-4d"
+state = "filled"
+via = "accepted"
+worker = "Dana Reyes"
+by = "tom.becker@clt.levvai.test"
+at = "-4d"
+
+[[shifts]]
+number = 421
+site = "SITE-001"
+start = "+3d 15:00"
+hours = 8
+requested_by = "amara.okafor@clt.levvai.test"
+requested_at = "-3d"
+state = "filled"
+worker = "Grace Lee"
+supplier = "SUP-00031"
+by = "jessica.alvarez@clt.levvai.test"
+at = "-3d"
+filled_at = "-3d"
+
+[[shifts]]
+number = 422
+site = "SITE-001"
+start = "+1d 07:00"
+hours = 8
+requested_by = "amara.okafor@clt.levvai.test"
+requested_at = "-2d"
+state = "filled"
+worker = "Leah Morgan"
+supplier = "SUP-00031"
+by = "tom.becker@clt.levvai.test"
+at = "-2d"
+filled_at = "-2d"

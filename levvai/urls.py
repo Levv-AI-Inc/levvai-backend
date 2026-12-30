@@ -1,3 +1,5 @@
+from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
@@ -29,6 +31,9 @@ urlpatterns = [
     path("admin/", include("apps.rates.urls")),
     path("admin/", include("apps.masterdata.urls")),
     path("admin/", include("apps.workorders.urls")),
+    # Tenant configuration and the parts it switches on (shift cover,
+    # workers, the supplier's and the worker's own Levv).
+    path("api/", include("apps.tenancy.urls")),
     path("api/", include("apps.approvals.urls")),
     path("api/", include("apps.policies.urls")),
     path("api/", include("apps.rates.urls")),
@@ -72,3 +77,6 @@ urlpatterns = [
     path("api/worker/context", WorkerContextView.as_view(), name="worker-context"),
     path("tasks/provision-domain", provision_domain_task),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

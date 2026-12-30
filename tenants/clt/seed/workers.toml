@@ -1,0 +1,662 @@
+# CLT's sample workers (WKR-24, WKR-25, WKR-31). Made up: names, dates of
+# birth and numbers are invented; 416-555-01xx numbers are fictional.
+# About 20 own staff and 30 agency workers are enough to run every step.
+#
+# Own staff: type float/relief/staff, no supplier, contracted hours in a
+#   two-week pay period and hours so far (loaded as the time system would).
+# Agency workers: type agency, the supplier code, proofs the worker uploaded
+#   and the agency confirmed, and clear (cleared, not_cleared, onboarding).
+# Dates may be written relative to the sample day: "+200d", "-14d".
+# site_history: past shifts worked at a site, counted for "knows the site".
+
+# --- The float team (list 1) ---------------------------------------------------------------
+
+[[workers]]
+first_name = "Dana"
+last_name = "Reyes"
+type = "float"
+email = "dana.reyes@staff.clt.levvai.test"
+mobile = "416-555-0101"
+date_of_birth = "1988-05-14"
+home_site = "SITE-001"
+contracted_hours = 80
+hours_so_far = 64
+qualifications = { MED = "+180d", CPI = "+240d" }
+site_history = { "SITE-001" = 12, "SITE-002" = 2 }
+last_at = { "SITE-001" = "-5d" }
+oriented = { "SITE-001" = "-300d" }
+oriented_by = "Amara Okafor"
+login = true
+
+[[workers]]
+first_name = "Priya"
+last_name = "Nair"
+type = "float"
+email = "priya.nair@staff.clt.levvai.test"
+mobile = "416-555-0102"
+date_of_birth = "1991-09-02"
+home_site = "SITE-003"
+contracted_hours = 80
+hours_so_far = 72
+qualifications = { MED = "+150d", SAFE_MGMT = "+300d" }
+site_history = { "SITE-001" = 3, "SITE-003" = 9 }
+last_at = { "SITE-001" = "-25d" }
+
+[[workers]]
+first_name = "Sam"
+last_name = "Tran"
+type = "float"
+email = "sam.tran@staff.clt.levvai.test"
+mobile = "416-555-0103"
+date_of_birth = "1993-01-21"
+home_site = "SITE-003"
+contracted_hours = 80
+hours_so_far = 40
+qualifications = { MED = "-14d", CPI = "+90d" }   # medication training expired
+site_history = { "SITE-003" = 6 }
+login = true
+
+[[workers]]
+first_name = "Nina"
+last_name = "Brooks"
+type = "float"
+email = "nina.brooks@staff.clt.levvai.test"
+mobile = "416-555-0104"
+date_of_birth = "1986-11-30"
+home_site = "SITE-003"
+contracted_hours = 80
+hours_so_far = 56
+qualifications = { MED = "+210d" }
+site_history = { "SITE-003" = 14 }
+
+[[workers]]
+first_name = "Leo"
+last_name = "Martins"
+type = "float"
+email = "leo.martins@staff.clt.levvai.test"
+mobile = "416-555-0105"
+date_of_birth = "1990-03-08"
+home_site = "SITE-002"
+contracted_hours = 80
+hours_so_far = 48
+qualifications = { MED = "+120d" }
+time_off = [["-1d", "+2d"]]
+site_history = { "SITE-002" = 8 }
+
+[[workers]]
+first_name = "Omar"
+last_name = "Haddad"
+type = "float"
+email = "omar.haddad@staff.clt.levvai.test"
+mobile = "416-555-0106"
+date_of_birth = "1984-07-19"
+home_site = "SITE-001"
+contracted_hours = 80
+hours_so_far = 76    # this shift would pass his contracted hours
+qualifications = { MED = "+90d" }
+site_history = { "SITE-001" = 5 }
+
+# --- Other CLT staff: relief and staff (list 2) -----------------------------------------------
+
+[[workers]]
+first_name = "Ben"
+last_name = "Carter"
+type = "staff"
+email = "ben.carter@staff.clt.levvai.test"
+mobile = "416-555-0111"
+date_of_birth = "1985-02-11"
+home_site = "SITE-002"
+contracted_hours = 80
+hours_so_far = 70
+qualifications = { MED = "+200d", CPI = "+60d" }
+site_history = { "SITE-001" = 21 }
+login = true
+
+[[workers]]
+first_name = "Aisha"
+last_name = "Khan"
+type = "relief"
+email = "aisha.khan@staff.clt.levvai.test"
+mobile = "416-555-0112"
+date_of_birth = "1995-06-25"
+home_site = "SITE-001"
+hours_so_far = 84    # relief: no contracted hours; this shift passes the overtime line
+qualifications = { MED = "+160d" }
+site_history = { "SITE-001" = 7 }
+login = true
+
+[[workers]]
+first_name = "Mei"
+last_name = "Chen"
+type = "staff"
+email = "mei.chen@staff.clt.levvai.test"
+mobile = "416-555-0113"
+date_of_birth = "1989-12-03"
+home_site = "SITE-004"
+contracted_hours = 80
+hours_so_far = 60
+qualifications = { MED = "+220d", SPECIALISED = "+365d" }
+site_history = { "SITE-004" = 10, "SITE-001" = 1 }
+
+[[workers]]
+first_name = "Fatima"
+last_name = "Noor"
+type = "staff"
+email = "fatima.noor@staff.clt.levvai.test"
+mobile = "416-555-0114"
+date_of_birth = "1992-04-17"
+home_site = "SITE-002"
+contracted_hours = 80
+hours_so_far = 52
+qualifications = { MED = "+140d" }
+site_history = { "SITE-002" = 11 }
+
+[[workers]]
+first_name = "Hannah"
+last_name = "Wright"
+type = "staff"
+email = "hannah.wright@staff.clt.levvai.test"
+mobile = "416-555-0115"
+date_of_birth = "1987-08-29"
+home_site = "SITE-003"
+contracted_hours = 80
+hours_so_far = 64
+qualifications = { MED = "+175d", CPI = "+175d" }
+
+[[workers]]
+first_name = "Sophie"
+last_name = "Laurent"
+type = "staff"
+email = "sophie.laurent@staff.clt.levvai.test"
+mobile = "416-555-0116"
+date_of_birth = "1994-10-10"
+home_site = "SITE-004"
+contracted_hours = 80
+hours_so_far = 40
+qualifications = { MED = "+260d" }
+
+[[workers]]
+first_name = "Jordan"
+last_name = "Blake"
+type = "relief"
+email = "jordan.blake@staff.clt.levvai.test"
+mobile = "416-555-0117"
+date_of_birth = "1997-01-05"
+home_site = "SITE-002"
+hours_so_far = 24
+qualifications = { MED = "+100d" }
+
+[[workers]]
+first_name = "Lucas"
+last_name = "Pereira"
+type = "relief"
+email = "lucas.pereira@staff.clt.levvai.test"
+mobile = "416-555-0118"
+date_of_birth = "1990-07-22"
+home_site = "SITE-003"
+hours_so_far = 32
+qualifications = { MED = "+190d" }
+
+[[workers]]
+first_name = "Kwame"
+last_name = "Mensah"
+type = "relief"
+email = "kwame.mensah@staff.clt.levvai.test"
+mobile = "416-555-0119"
+date_of_birth = "1983-03-14"
+home_site = "SITE-001"
+hours_so_far = 16
+qualifications = { MED = "+130d", CPI = "+130d" }
+site_history = { "SITE-001" = 2 }
+
+[[workers]]
+first_name = "Daniel"
+last_name = "Osei"
+type = "relief"
+email = "daniel.osei@staff.clt.levvai.test"
+mobile = "416-555-0120"
+date_of_birth = "1996-11-18"
+home_site = "SITE-004"
+hours_so_far = 40
+qualifications = { MED = "+230d" }
+
+[[workers]]
+first_name = "Elena"
+last_name = "Rossi"
+type = "staff"
+email = "elena.rossi@staff.clt.levvai.test"
+mobile = "416-555-0121"
+date_of_birth = "1991-05-06"
+home_site = "SITE-002"
+contracted_hours = 80
+hours_so_far = 48
+qualifications = { CPI = "+200d" }   # no medication training
+
+[[workers]]
+first_name = "Marcus"
+last_name = "Lee"
+type = "relief"
+email = "marcus.lee@staff.clt.levvai.test"
+mobile = "416-555-0122"
+date_of_birth = "1988-09-09"
+home_site = "SITE-001"
+hours_so_far = 40
+qualifications = { MED = "+110d" }
+
+# --- Northline Staffing ----------------------------------------------------------------------
+
+[[workers]]
+first_name = "Leah"
+last_name = "Morgan"
+type = "agency"
+supplier = "SUP-00031"
+supplier_ref = "NS-4402"
+email = "leah.morgan@mail.levvai.test"
+mobile = "416-555-0131"
+date_of_birth = "1990-02-14"
+proofs = { POLICE_VS = "+400d" }
+qualifications = { MED = "+300d", CPI = "+180d" }
+site_history = { "SITE-001" = 12 }
+last_at = { "SITE-001" = "-3d" }
+cleared_by = "Jessica Alvarez"
+hr_reference = "HR-31102"
+login = true
+
+[[workers]]
+first_name = "Grace"
+last_name = "Lee"
+type = "agency"
+supplier = "SUP-00031"
+supplier_ref = "NS-4471"
+email = "grace.lee@mail.levvai.test"
+mobile = "416-555-0132"
+date_of_birth = "1994-08-03"
+address = "55 Queens Quay East, Toronto, ON"
+emergency_contact = "Kevin Lee, 416-555-0190"
+proofs = { POLICE_VS = "+380d" }
+qualifications = { MED = "+180d", CPI = "+77d" }
+site_history = { "SITE-001" = 4 }
+cleared_by = "Jessica Alvarez"
+hr_reference = "HR-31107"
+login = true
+
+[[workers]]
+first_name = "Mina"
+last_name = "Park"
+type = "agency"
+supplier = "SUP-00031"
+supplier_ref = "NS-4478"
+email = "mina.park@mail.levvai.test"
+mobile = "416-555-0133"
+date_of_birth = "1996-12-01"
+proofs = { POLICE_VS = "+250d" }
+qualifications = { MED = "+150d" }
+
+[[workers]]
+first_name = "Andre"
+last_name = "Silva"
+type = "agency"
+supplier = "SUP-00031"
+supplier_ref = "NS-4480"
+email = "andre.silva@mail.levvai.test"
+mobile = "416-555-0134"
+date_of_birth = "1989-04-27"
+proofs = { POLICE_VS = "+500d" }
+qualifications = { MED = "+90d", SAFE_MGMT = "+200d" }
+
+[[workers]]
+first_name = "Chloe"
+last_name = "Martin"
+type = "agency"
+supplier = "SUP-00031"
+supplier_ref = "NS-4485"
+email = "chloe.martin@mail.levvai.test"
+mobile = "416-555-0135"
+date_of_birth = "1998-06-12"
+proofs = { POLICE_VS = "+410d" }
+qualifications = { MED = "+210d" }
+site_history = { "SITE-001" = 2 }
+
+[[workers]]
+first_name = "Raj"
+last_name = "Patel"
+type = "agency"
+supplier = "SUP-00031"
+supplier_ref = "NS-4490"
+email = "raj.patel@mail.levvai.test"
+mobile = "416-555-0136"
+date_of_birth = "1987-10-30"
+proofs = { POLICE_VS = "+600d" }
+qualifications = { MED = "+120d" }
+
+[[workers]]
+first_name = "Emily"
+last_name = "Zhao"
+type = "agency"
+supplier = "SUP-00031"
+supplier_ref = "NS-4493"
+email = "emily.zhao@mail.levvai.test"
+mobile = "416-555-0137"
+date_of_birth = "1995-03-19"
+proofs = { POLICE_VS = "+300d" }
+qualifications = { MED = "+240d" }
+site_history = { "SITE-001" = 1 }
+
+[[workers]]
+first_name = "Tomas"
+last_name = "Novak"
+type = "agency"
+supplier = "SUP-00031"
+supplier_ref = "NS-4497"
+email = "tomas.novak@mail.levvai.test"
+mobile = "416-555-0138"
+date_of_birth = "1992-01-08"
+proofs = { POLICE_VS = "+20d" }   # cleared until soon: shows as expiring
+qualifications = { MED = "+160d" }
+
+[[workers]]
+first_name = "Aaliyah"
+last_name = "Brown"
+type = "agency"
+supplier = "SUP-00031"
+supplier_ref = "NS-4501"
+email = "aaliyah.brown@mail.levvai.test"
+mobile = "416-555-0139"
+date_of_birth = "1999-09-23"
+proofs = { POLICE_VS = "+450d" }
+qualifications = { MED = "+330d", SPECIALISED = "+330d" }
+
+[[workers]]
+first_name = "Ivy"
+last_name = "Chen"
+type = "agency"
+supplier = "SUP-00031"
+supplier_ref = "NS-4504"
+email = "ivy.chen@mail.levvai.test"
+mobile = "416-555-0141"
+date_of_birth = "1993-07-07"
+proofs = { POLICE_VS = "+350d" }
+qualifications = { CPI = "+200d" }   # no medication training
+
+# A new worker part-way through her tasks: 2 of 4 done (ONB-17).
+[[workers]]
+first_name = "Jacob"
+last_name = "Ross"
+type = "agency"
+supplier = "SUP-00031"
+supplier_ref = "NS-4510"
+email = "jacob.ross@mail.levvai.test"
+mobile = "416-555-0142"
+date_of_birth = "2000-05-16"
+clear = "onboarding"
+stage = "tasks"
+proofs = { POLICE_VS = "+700d" }
+tasks_done = ["DETAILS", "POLICE_VS"]
+login = true
+
+# --- Harbour Workforce ------------------------------------------------------------------------
+
+[[workers]]
+first_name = "Ivan"
+last_name = "Petrov"
+type = "agency"
+supplier = "SUP-00032"
+supplier_ref = "HW-2210"
+email = "ivan.petrov@mail.levvai.test"
+mobile = "416-555-0151"
+date_of_birth = "1986-12-12"
+proofs = { POLICE_VS = "+390d" }
+qualifications = { MED = "+140d" }
+site_history = { "SITE-003" = 8 }
+
+[[workers]]
+first_name = "Olivia"
+last_name = "Grant"
+type = "agency"
+supplier = "SUP-00032"
+supplier_ref = "HW-2214"
+email = "olivia.grant@mail.levvai.test"
+mobile = "416-555-0152"
+date_of_birth = "1991-02-02"
+proofs = { POLICE_VS = "+420d" }
+qualifications = { MED = "+200d" }
+site_history = { "SITE-001" = 1, "SITE-002" = 5 }
+
+[[workers]]
+first_name = "Noah"
+last_name = "Campbell"
+type = "agency"
+supplier = "SUP-00032"
+supplier_ref = "HW-2217"
+email = "noah.campbell@mail.levvai.test"
+mobile = "416-555-0153"
+date_of_birth = "1997-08-18"
+proofs = { POLICE_VS = "+310d" }
+qualifications = { MED = "+180d" }
+
+[[workers]]
+first_name = "Zara"
+last_name = "Ahmed"
+type = "agency"
+supplier = "SUP-00032"
+supplier_ref = "HW-2221"
+email = "zara.ahmed@mail.levvai.test"
+mobile = "416-555-0154"
+date_of_birth = "1994-11-04"
+proofs = { POLICE_VS = "+280d" }
+qualifications = { MED = "+95d" }
+
+[[workers]]
+first_name = "Liam"
+last_name = "O'Brien"
+type = "agency"
+supplier = "SUP-00032"
+supplier_ref = "HW-2225"
+email = "liam.obrien@mail.levvai.test"
+mobile = "416-555-0155"
+date_of_birth = "1990-06-30"
+proofs = { POLICE_VS = "+520d" }
+qualifications = { MED = "+250d" }
+
+[[workers]]
+first_name = "Maya"
+last_name = "Singh"
+type = "agency"
+supplier = "SUP-00032"
+supplier_ref = "HW-2229"
+email = "maya.singh@mail.levvai.test"
+mobile = "416-555-0156"
+date_of_birth = "1998-03-27"
+proofs = { POLICE_VS = "+460d" }
+qualifications = { MED = "+300d" }
+
+[[workers]]
+first_name = "Ethan"
+last_name = "Wood"
+type = "agency"
+supplier = "SUP-00032"
+supplier_ref = "HW-2232"
+email = "ethan.wood@mail.levvai.test"
+mobile = "416-555-0157"
+date_of_birth = "1989-09-15"
+proofs = { POLICE_VS = "+330d" }
+qualifications = { SAFE_MGMT = "+180d" }
+
+[[workers]]
+first_name = "Sara"
+last_name = "Kim"
+type = "agency"
+supplier = "SUP-00032"
+supplier_ref = "HW-2236"
+email = "sara.kim@mail.levvai.test"
+mobile = "416-555-0158"
+date_of_birth = "1992-12-20"
+proofs = { POLICE_VS = "-10d" }   # police check ran out: cannot be offered
+qualifications = { MED = "+200d" }
+
+# A new worker who has done every task; Harbour confirmed; Levv's checks
+# passed. She waits for CLT's final yes (ONB-20).
+[[workers]]
+first_name = "Hana"
+last_name = "Yoshida"
+type = "agency"
+supplier = "SUP-00032"
+supplier_ref = "HW-2240"
+email = "hana.yoshida@mail.levvai.test"
+mobile = "416-555-0159"
+date_of_birth = "1999-01-29"
+clear = "onboarding"
+stage = "final_yes"
+proofs = { POLICE_VS = "+720d", CONFIDENTIALITY = "" }
+qualifications = { MED = "+330d" }
+tasks_done = ["DETAILS", "POLICE_VS", "CERTIFICATES", "CONFIDENTIALITY"]
+confirmed_by = "Daniel Kwan, Harbour Workforce"
+
+# --- CareBridge Personnel ---------------------------------------------------------------------
+
+[[workers]]
+first_name = "Tara"
+last_name = "Singh"
+type = "agency"
+supplier = "SUP-00033"
+supplier_ref = "CB-7781"
+email = "tara.singh@mail.levvai.test"
+mobile = "416-555-0161"
+date_of_birth = "1993-05-05"
+proofs = { POLICE_VS = "+370d" }
+qualifications = { MED = "+220d" }
+site_history = { "SITE-004" = 9 }
+
+[[workers]]
+first_name = "Ben"
+last_name = "Okoye"
+type = "agency"
+supplier = "SUP-00033"
+supplier_ref = "CB-7785"
+email = "ben.okoye@mail.levvai.test"
+mobile = "416-555-0162"
+date_of_birth = "1988-10-01"
+proofs = { POLICE_VS = "+290d" }
+qualifications = { MED = "+150d" }
+
+[[workers]]
+first_name = "Lina"
+last_name = "Haddad"
+type = "agency"
+supplier = "SUP-00033"
+supplier_ref = "CB-7790"
+email = "lina.haddad@mail.levvai.test"
+mobile = "416-555-0163"
+date_of_birth = "1996-04-09"
+proofs = { POLICE_VS = "+440d" }
+qualifications = { MED = "+260d" }
+
+[[workers]]
+first_name = "Victor"
+last_name = "Ruiz"
+type = "agency"
+supplier = "SUP-00033"
+supplier_ref = "CB-7794"
+email = "victor.ruiz@mail.levvai.test"
+mobile = "416-555-0164"
+date_of_birth = "1985-07-13"
+proofs = { POLICE_VS = "+360d" }
+qualifications = { MED = "+100d" }
+
+[[workers]]
+first_name = "Grace"
+last_name = "Liu"
+type = "agency"
+supplier = "SUP-00033"
+supplier_ref = "CB-7798"
+email = "grace.liu@mail.levvai.test"
+mobile = "416-555-0165"
+date_of_birth = "1997-02-22"
+proofs = { POLICE_VS = "+510d" }
+qualifications = { MED = "+310d" }
+
+# Not cleared: three concerns at CareBridge (WKR-29). If another agency adds
+# him, nothing is sent (WKR-30). Lakeshore can try: same name, date of birth
+# and mobile.
+[[workers]]
+first_name = "Paul"
+last_name = "Dumont"
+type = "agency"
+supplier = "SUP-00033"
+supplier_ref = "CB-7702"
+email = "paul.dumont@mail.levvai.test"
+mobile = "416-555-0199"
+date_of_birth = "1990-04-12"
+clear = "not_cleared"
+clear_reason = "3 concerns (0 serious)"
+proofs = { POLICE_VS = "+200d" }
+qualifications = { MED = "+150d" }
+concerns = [
+  { on = "-60d", site = "SITE-002", what = "Left the site before the end of the shift without telling anyone.", by = "Ruth Adeyemi" },
+  { on = "-35d", site = "SITE-001", what = "Did not follow the medication round record.", by = "Amara Okafor" },
+  { on = "-12d", site = "SITE-004", what = "Arrived 90 minutes late with no call.", by = "Michael Okoro" },
+]
+
+# --- Lakeshore Relief -------------------------------------------------------------------------
+
+[[workers]]
+first_name = "Ana"
+last_name = "Costa"
+type = "agency"
+supplier = "SUP-00034"
+supplier_ref = "LR-0311"
+email = "ana.costa@mail.levvai.test"
+mobile = "416-555-0171"
+date_of_birth = "1991-08-08"
+proofs = { POLICE_VS = "+330d" }
+qualifications = { MED = "+170d" }
+
+[[workers]]
+first_name = "Chris"
+last_name = "Murphy"
+type = "agency"
+supplier = "SUP-00034"
+supplier_ref = "LR-0315"
+email = "chris.murphy@mail.levvai.test"
+mobile = "416-555-0172"
+date_of_birth = "1987-03-03"
+proofs = { POLICE_VS = "+270d" }
+qualifications = { MED = "+130d", CPI = "+130d" }
+
+[[workers]]
+first_name = "Nadia"
+last_name = "Rahman"
+type = "agency"
+supplier = "SUP-00034"
+supplier_ref = "LR-0319"
+email = "nadia.rahman@mail.levvai.test"
+mobile = "416-555-0173"
+date_of_birth = "1995-12-15"
+proofs = { POLICE_VS = "+480d" }
+qualifications = { MED = "+280d" }
+
+[[workers]]
+first_name = "Peter"
+last_name = "Walsh"
+type = "agency"
+supplier = "SUP-00034"
+supplier_ref = "LR-0322"
+email = "peter.walsh@mail.levvai.test"
+mobile = "416-555-0174"
+date_of_birth = "1984-06-06"
+proofs = { POLICE_VS = "+380d" }
+qualifications = { SAFE_MGMT = "+250d" }
+
+# Invited, not signed up yet: the seed prints her link (ONB-02, ONB-16).
+[[workers]]
+first_name = "Marta"
+last_name = "Silva"
+type = "agency"
+supplier = "SUP-00034"
+supplier_ref = "LR-0330"
+email = "marta.silva@mail.levvai.test"
+mobile = "416-555-0175"
+date_of_birth = "1998-10-21"
+clear = "onboarding"
+stage = "invited"
+invite_only = true

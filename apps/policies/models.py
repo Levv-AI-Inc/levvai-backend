@@ -278,6 +278,18 @@ class WorkflowPolicyScopeField(models.Model):
 
 
 class WorkflowRequirement(models.Model):
+    KIND_DETAILS = "details"
+    KIND_DOCUMENT = "document"
+    KIND_CERTIFICATES = "certificates"
+    KIND_AGREEMENT = "agreement"
+
+    KIND_CHOICES = [
+        (KIND_DETAILS, "Confirm details"),
+        (KIND_DOCUMENT, "Upload a document with the date it runs to"),
+        (KIND_CERTIFICATES, "Upload the certificates held"),
+        (KIND_AGREEMENT, "Accept an agreement"),
+    ]
+
     OWNER_WORKER = "worker"
     OWNER_SUPPLIER = "supplier"
     OWNER_HIRING_MANAGER = "hiring_manager"
@@ -298,11 +310,21 @@ class WorkflowRequirement(models.Model):
     description = models.TextField(blank=True)
     default_owner = models.CharField(max_length=32, choices=OWNER_CHOICES, default=OWNER_WORKER)
     is_active = models.BooleanField(default=True, db_index=True)
+    # WFL-28, WKR-26, ONB-17. What kind of thing the person provides, whether
+    # it is a qualification a shift can need, whether it is needed to be
+    # cleared to work, and whether it runs out.
+    kind = models.CharField(max_length=32, choices=KIND_CHOICES, default=KIND_DOCUMENT)
+    is_qualification = models.BooleanField(default=False, db_index=True)
+    needed_to_clear = models.BooleanField(default=False)
+    expires = models.BooleanField(default=False)
+    # An onboarding task for these worker types (keys); empty means none.
+    task_for_worker_types = models.JSONField(default=list, blank=True)
+    sort_order = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ["name", "id"]
+        ordering = ["sort_order", "name", "id"]
         indexes = [
             models.Index(fields=["tenant_id", "is_active"]),
             models.Index(fields=["name"]),

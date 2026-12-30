@@ -1,0 +1,115 @@
+# CLT's organisation for the sample day. Made up: no real CLT site, address or
+# cost centre (docs/RULES.md, rule 13). Toronto, Ontario; Canadian dollars.
+
+[company]
+name = "Community Living Toronto"
+
+[[legal_entities]]
+id = "CLT-ON"
+name = "Community Living Toronto"
+country = "CA"
+currency = "CAD"
+
+[[business_units]]
+code = "RES"
+name = "Residential Services"
+legal_entity = "CLT-ON"
+
+[[business_units]]
+code = "DAY"
+name = "Day Programs"
+legal_entity = "CLT-ON"
+
+[[cost_centers]]
+code = "CC-1045"
+name = "Kipling House"
+business_unit = "RES"
+owner_email = "accounting@clt.levvai.test"
+legal_entity = "CLT-ON"
+
+[[cost_centers]]
+code = "CC-1052"
+name = "Birchmount House"
+business_unit = "RES"
+owner_email = "accounting@clt.levvai.test"
+legal_entity = "CLT-ON"
+
+[[cost_centers]]
+code = "CC-1061"
+name = "Lawrence Court"
+business_unit = "RES"
+owner_email = "accounting@clt.levvai.test"
+legal_entity = "CLT-ON"
+
+[[cost_centers]]
+code = "CC-1078"
+name = "Danforth Day Program"
+business_unit = "DAY"
+owner_email = "accounting@clt.levvai.test"
+legal_entity = "CLT-ON"
+
+# JRL-01, JRL-02: one role to start, paid by the hour.
+[[job_roles]]
+code = "JR-1001"
+name = "Support worker"
+description = "Direct support for the people living at or attending a CLT site."
+unit = "hour"
+currency = "CAD"
+
+# CMP-06, CMP-14. Kinds of program: group living, day program, individualized
+# support, Passport, specialised services.
+[[sites]]
+code = "SITE-001"
+name = "Kipling House"
+address = "214 Kipling Avenue"
+city = "Toronto"
+province = "ON"
+postal_code = "M8V 3J1"
+legal_entity = "CLT-ON"
+program_kind = "Group living"
+cost_center = "CC-1045"
+needs = ["MED"]
+standing_note = "Medication round at 17:00. Ask for the shift lead at the front office."
+ask_for = "the shift lead at the front office"
+
+[[sites]]
+code = "SITE-002"
+name = "Birchmount House"
+address = "1180 Birchmount Road"
+city = "Toronto"
+province = "ON"
+postal_code = "M1P 2B9"
+legal_entity = "CLT-ON"
+program_kind = "Group living"
+cost_center = "CC-1052"
+needs = []
+standing_note = "Parking is at the back. Sign in at the office."
+ask_for = "Ruth Adeyemi or the shift lead"
+
+[[sites]]
+code = "SITE-003"
+name = "Lawrence Court"
+address = "88 Lawrence Avenue West"
+city = "Toronto"
+province = "ON"
+postal_code = "M5M 1A3"
+legal_entity = "CLT-ON"
+program_kind = "Individualized support"
+cost_center = "CC-1061"
+needs = []
+standing_note = "Overnight staff do a check at 02:00 and 05:00."
+ask_for = "the staff member on duty"
+
+[[sites]]
+code = "SITE-004"
+name = "Danforth Day Program"
+address = "2400 Danforth Avenue"
+city = "Toronto"
+province = "ON"
+postal_code = "M4C 1K9"
+legal_entity = "CLT-ON"
+program_kind = "Day program"
+cost_center = "CC-1078"
+needs = ["MED"]
+standing_note = "Program runs 08:30 to 16:30. Lunch medication at 12:00."
+ask_for = "Michael Okoro"

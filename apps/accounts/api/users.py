@@ -24,6 +24,7 @@ from apps.accounts.profile import (
     get_active_worker_profile,
     resolve_frontend_path_for_membership,
     resolve_frontend_path_for_profile,
+    worker_home_from_metadata,
 )
 from apps.common.permissions import HasRole, IsTenantMember
 from apps.accounts.password_policy import (
@@ -213,8 +214,9 @@ class UserPasswordLoginView(APIView):
             )
 
         worker = build_worker_session_metadata(request, worker_profile)
-        profile_metadata = build_worker_profile_metadata()
-        redirect_to = resolve_frontend_path_for_profile(PROFILE_WORKER, data.get("next"))
+        home_path = worker_home_from_metadata(worker)
+        profile_metadata = build_worker_profile_metadata(home_path)
+        redirect_to = resolve_frontend_path_for_profile(PROFILE_WORKER, data.get("next"), home_path)
         return Response(
             {
                 "detail": "ok",

@@ -1,0 +1,335 @@
+# Community Living Toronto (CLT): its skin of Levv.
+#
+# Values only. Every value sits in a part of the product any company has;
+# nothing here needs code that knows it is CLT (docs/RULES.md, rule 1).
+# Sources: "CLT Sprint 1 Requirements.xlsx", tabs "S01 CLT demo 14 Jan" and
+# "CLT set-up". Row IDs are given beside each value.
+#
+#   Create or reset:   manage.py provision_tenant_pack clt [--reset]
+#   Re-apply values:   manage.py apply_tenant_pack clt
+
+[tenant]
+name = "Community Living Toronto"
+schema = "clt"
+domains = ["clt.levvai.com", "clt.localhost"]
+
+[profile]                         # CMP-02, CMP-15
+display_name = "Community Living Toronto"
+short_mark = "CLT"                # stand-in until CLT sends its logo
+tagline = "Shift cover and agency partners"
+primary_color = "#1f8f7a"         # stand-in colour for the CLT tile
+skin = "clt"                      # front end: src/tenants/clt/
+locale = "en-CA"
+timezone = "America/Toronto"
+currency = "CAD"
+
+[modules]                         # CMP-16, CMP-17
+shift_cover = true
+onboarding = true                 # shown as "Clear to work"
+supplier_invoices = true          # "Agency invoices": not built in this release (no menu item yet)
+supplier_portal = true            # "Agency portal"
+worker_pages = true               # "Worker portal"
+nova = true
+job_postings = false
+sows = false
+timesheets = false
+fieldglass = false
+
+[terms]                           # CUS-13: [singular, plural]
+supplier = ["Agency partner", "Agency partners"]
+hiring_manager = ["Program supervisor", "Program supervisors"]
+program_office = ["Scheduling team", "Scheduling team"]
+onboarding = ["Clear to work", "Clear to work"]
+shifts_page = ["Scheduling", "Scheduling"]
+invoices_page = ["Agency invoices", "Agency invoices"]
+supplier_portal = ["Agency portal", "Agency portal"]
+
+[seed]
+password = "Levv-CLT-2027!"
+accounts = [
+  "Administrator ........ admin@clt.levvai.test",
+  "Scheduling team ...... tom.becker@clt.levvai.test (also jessica.alvarez@, ravi.menon@, chloe.tremblay@)",
+  "Program supervisor ... amara.okafor@clt.levvai.test (Kipling House + Lawrence Court)",
+  "Program supervisor ... ruth.adeyemi@clt.levvai.test (Birchmount House)",
+  "Accounting ........... helen.park@clt.levvai.test",
+  "Agency contact ....... rita.gomez@northline.levvai.test (Northline Staffing)",
+  "Agency contact ....... owen.fraser@lakeshore.levvai.test (Lakeshore Relief)",
+  "Worker (float) ....... dana.reyes@staff.clt.levvai.test",
+  "Worker (float, asked)  sam.tran@staff.clt.levvai.test",
+  "Worker (agency) ...... grace.lee@mail.levvai.test (Northline)",
+  "Worker (onboarding) .. jacob.ross@mail.levvai.test (Northline, 2 of 4 tasks)",
+  "Levv's team .......... support@levvai.test (switches parts on and off)",
+]
+
+# --- Roles (PPL-08, PPL-30) and menus (PNL-7) ------------------------------------------
+# base_role is the product's membership role the company's role sits on.
+# Scopes: none, own, supplier, sites, all. Actions: view, create, change, decide, close.
+# fields: what the role may see (rates, hours in the pay period, who said no, documents).
+
+[[roles]]
+base_role = "admin"
+name = "Administrator"
+description = "Sets up CLT's Levv. Always does everything."
+fields = { rates = true, hours = true, answers = true, documents = true }
+home_actions = ["request_shift"]
+menu = [
+  { key = "home" }, { key = "shifts" }, { key = "workers" }, { key = "suppliers", href = "/supplier-records" }, { key = "settings", href = "/admin/people" },
+]
+
+[[roles]]
+base_role = "manager"
+name = "Scheduling team"
+description = "Finds cover for every request across CLT."
+permissions = { shifts = { scope = "all", actions = ["view", "create", "change", "decide", "close"] }, workers = { scope = "all", actions = ["view", "change"] }, suppliers = { scope = "all", actions = ["view"] }, invoices = { scope = "all", actions = ["view"] }, users = { scope = "none" }, settings = { scope = "none" } }
+fields = { rates = true, hours = true, answers = true, documents = false }
+home_actions = ["request_shift"]
+menu = [
+  { key = "home" }, { key = "shifts" }, { key = "workers" }, { key = "suppliers", href = "/supplier-records" },
+]
+
+[[roles]]
+base_role = "business"
+name = "Program supervisor"
+description = "Asks for cover at their own sites."
+permissions = { shifts = { scope = "sites", actions = ["view", "create", "change", "close"] }, workers = { scope = "all", actions = ["view", "change"] }, suppliers = { scope = "none" }, invoices = { scope = "sites", actions = ["view", "decide"] }, users = { scope = "none" }, settings = { scope = "none" } }
+# Never hours in a pay period, overtime, rates, cost or who said no (SHF-49).
+fields = { rates = false, hours = false, answers = false, documents = false }
+home_actions = ["request_shift"]
+menu = [
+  { key = "home" }, { key = "shifts", label = "Requests" }, { key = "workers" },
+]
+
+[[roles]]
+base_role = "finance"
+name = "Accounting"
+description = "Pays agency invoices."
+permissions = { shifts = { scope = "all", actions = ["view"] }, workers = { scope = "all", actions = ["view"] }, suppliers = { scope = "all", actions = ["view"] }, invoices = { scope = "all", actions = ["view", "decide"] }, users = { scope = "none" }, settings = { scope = "none" } }
+fields = { rates = true, hours = true, answers = false, documents = false }
+menu = [
+  { key = "home" }, { key = "shifts" }, { key = "suppliers", href = "/supplier-records" },
+]
+
+[[roles]]
+base_role = "supplier"
+name = "Agency contact"
+description = "Fills shifts sent to its agency and keeps its people current."
+permissions = { shifts = { scope = "supplier", actions = ["view", "change"] }, workers = { scope = "supplier", actions = ["view", "create", "change"] } }
+fields = { rates = true, hours = false, answers = false, documents = true }
+menu = [
+  { key = "home" }, { key = "supplier_open_shifts" }, { key = "supplier_my_shifts" }, { key = "supplier_people" },
+]
+
+[[roles]]
+base_role = "viewer"
+name = "Read only"
+permissions = { shifts = { scope = "all", actions = ["view"] }, workers = { scope = "all", actions = ["view"] }, suppliers = { scope = "all", actions = ["view"] } }
+fields = { rates = false, hours = false, answers = false, documents = false }
+menu = [{ key = "home" }, { key = "shifts" }, { key = "workers" }]
+
+# --- Teams (PPL-14, PPL-32) ----------------------------------------------------------------
+
+[[teams]]
+key = "scheduling"
+name = "Scheduling team"
+any_member_can_act = true
+timezone = "America/Toronto"
+# Closed about 10 pm to 7 am, to 9 am at weekends. Exact hours to confirm with CLT.
+hours = { mon = ["07:00", "22:00"], tue = ["07:00", "22:00"], wed = ["07:00", "22:00"], thu = ["07:00", "22:00"], fri = ["07:00", "22:00"], sat = ["09:00", "22:00"], sun = ["09:00", "22:00"] }
+
+# --- Worker types (WKR-24) ------------------------------------------------------------------
+# shift_list: the list a scheduler sees for a shift (POL-22): 1 float team, 2 other staff.
+
+[[worker_types]]
+key = "float"
+name = "Float"
+own_staff = true
+shift_list = 1
+
+[[worker_types]]
+key = "relief"
+name = "Relief"
+own_staff = true
+shift_list = 2
+
+[[worker_types]]
+key = "staff"
+name = "Staff"
+own_staff = true
+shift_list = 2
+
+[[worker_types]]
+key = "agency"
+name = "Agency worker"
+own_staff = false
+
+# --- Requirements (WFL-28, WKR-26, ONB-17) --------------------------------------------------
+# Our guess, to confirm with CLT. task_for: the worker types that get it as an onboarding task.
+
+[[requirements]]
+code = "DETAILS"
+name = "Your details"
+kind = "details"
+description = "Check your name, date of birth, address and emergency contact."
+task_for = ["agency"]
+
+[[requirements]]
+code = "POLICE_VS"
+name = "Police check with the vulnerable sector"
+kind = "document"
+description = "Upload your police records check, including the vulnerable sector, and the date it runs to."
+needed_to_clear = true            # SHF-04: the only proof needed to be cleared (my call, to confirm)
+expires = true
+task_for = ["agency"]
+
+[[requirements]]
+code = "CERTIFICATES"
+name = "The certificates you hold"
+kind = "certificates"
+description = "Upload each certificate you hold, with the date it runs to. They decide which shifts you can take."
+task_for = ["agency"]
+
+[[requirements]]
+code = "CONFIDENTIALITY"
+name = "CLT's confidentiality agreement"
+kind = "agreement"
+description = "Read and accept CLT's confidentiality agreement. (Made up for the demo: the real one comes from CLT.)"
+task_for = ["agency"]
+
+[[requirements]]
+code = "MED"
+name = "Medication training"
+qualification = true
+expires = true
+
+[[requirements]]
+code = "CPI"
+name = "CPI"
+qualification = true
+expires = true
+
+[[requirements]]
+code = "SAFE_MGMT"
+name = "Safe management"
+qualification = true
+expires = true
+
+[[requirements]]
+code = "SPECIALISED"
+name = "Specialised services"
+qualification = true
+expires = true
+
+# --- Rules (POL-21, POL-22, POL-23) ---------------------------------------------------------
+# Shown in Settings, Compliance policies; an administrator can change each one.
+
+[[policies]]
+key = "shift.at_risk_hours"
+group = "shift_cover"
+label = "At risk: still open this many hours before the start"
+unit = "hours"
+value = 4
+
+[[policies]]
+key = "shift.time_difference_minutes"
+group = "shift_cover"
+label = "Worked time differs from the plan by this many minutes or more"
+unit = "minutes"
+value = 15
+
+[[policies]]
+key = "shift.overtime_line_hours"
+group = "shift_cover"
+label = "Overtime line in a pay period"
+unit = "hours"
+value = 88
+
+[[policies]]
+key = "shift.pay_period_days"
+group = "shift_cover"
+label = "Length of a pay period"
+unit = "days"
+value = 14
+
+[[policies]]
+key = "shift.pay_period_anchor"
+group = "shift_cover"
+label = "A day a pay period starts on"
+unit = "date"
+value = "2027-01-04"
+
+[[policies]]
+key = "routing.assign_above_days"
+group = "routing"
+label = "Assign without asking when the shift is more than this many days away"
+unit = "days"
+value = 14
+
+[[policies]]
+key = "routing.offer_one_minutes"
+group = "routing"
+label = "One worker asked: time to answer"
+unit = "minutes"
+value = 30
+
+[[policies]]
+key = "routing.offer_all_minutes"
+group = "routing"
+label = "Offer to all who fit: time to answer"
+unit = "minutes"
+value = 60
+
+[[policies]]
+key = "routing.supplier_reminder_minutes"
+group = "routing"
+label = "Remind an agency partner that has not offered anyone after"
+unit = "minutes"
+value = 15
+
+[[policies]]
+key = "routing.owner_team"
+group = "routing"
+label = "The team that decides who is asked"
+unit = "team"
+value = "scheduling"
+
+[[policies]]
+key = "clearance.final_yes_enabled"
+group = "clear_to_work"
+label = "CLT gives the final yes before a new agency worker is cleared"
+unit = "on/off"
+value = true
+
+[[policies]]
+key = "clearance.final_yes_team"
+group = "clear_to_work"
+label = "The team that gives the final yes"
+unit = "team"
+value = "scheduling"
+
+[[policies]]
+key = "clearance.concern_limit"
+group = "clear_to_work"
+label = "Not cleared after this many performance concerns"
+unit = "concerns"
+value = 3
+
+[[policies]]
+key = "clearance.serious_concern_limit"
+group = "clear_to_work"
+label = "Not cleared after this many serious concerns"
+unit = "concerns"
+value = 1
+
+[[policies]]
+key = "clearance.expiry_notice_days"
+group = "clear_to_work"
+label = "Show a proof as expiring this many days before it runs out"
+unit = "days"
+value = 30
+
+[[policies]]
+key = "clearance.invite_max_attempts"
+group = "clear_to_work"
+label = "Lock an invite link after this many wrong dates of birth"
+unit = "tries"
+value = 5

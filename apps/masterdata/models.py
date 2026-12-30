@@ -283,6 +283,21 @@ class Site(models.Model):
 
 
 class Supplier(models.Model):
+    INVOICE_WEEKLY = "weekly"
+    INVOICE_BIWEEKLY = "biweekly"
+    INVOICE_MONTHLY = "monthly"
+    INVOICE_FREQUENCY_CHOICES = [
+        (INVOICE_WEEKLY, "Every week"),
+        (INVOICE_BIWEEKLY, "Every two weeks"),
+        (INVOICE_MONTHLY, "Once at month end"),
+    ]
+    INVOICE_BY_LEVV = "levv"
+    INVOICE_BY_SUPPLIER = "supplier"
+    INVOICE_CREATOR_CHOICES = [
+        (INVOICE_BY_LEVV, "Levv, automatically"),
+        (INVOICE_BY_SUPPLIER, "The supplier creates it"),
+    ]
+
     TYPE_STAFFING = "staffing"
     TYPE_SERVICES = "services"
     TYPE_BOTH = "both"
@@ -355,6 +370,15 @@ class Supplier(models.Model):
     buying_entities = models.JSONField(default=list, blank=True)
     business_units = models.JSONField(default=list, blank=True)
     service_type = models.CharField(max_length=64, blank=True)
+    # SUPP-22, SUPP-40 and the Data tab: what a staffing supplier's record holds.
+    legal_name = models.CharField(max_length=255, blank=True)
+    licence_number = models.CharField(max_length=64, blank=True)
+    licence_valid_until = models.DateField(null=True, blank=True)
+    insurance_valid_until = models.DateField(null=True, blank=True)
+    after_hours_phone = models.CharField(max_length=64, blank=True)
+    payment_terms_days = models.PositiveIntegerField(null=True, blank=True)
+    invoice_frequency = models.CharField(max_length=16, choices=INVOICE_FREQUENCY_CHOICES, default=INVOICE_WEEKLY)
+    invoice_creator = models.CharField(max_length=16, choices=INVOICE_CREATOR_CHOICES, default=INVOICE_BY_LEVV)
     # Levv activation is separate from the read-only upstream status.
     active_in_levv = models.BooleanField(default=True, db_index=True)
 
@@ -379,6 +403,9 @@ class SupplierCoverage(models.Model):
         related_name="supplier_coverage_records",
     )
     is_active = models.BooleanField(default=True, db_index=True)
+    # SUPP-42. The supplier's place in the order at this site: 1 is the site's
+    # usual supplier. Empty means no order is set.
+    rank = models.PositiveSmallIntegerField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -522,3 +549,69 @@ class RoleDefinition(models.Model):
     def __str__(self):
         location = f" - {self.location_label}" if self.location_label else ""
         return f"{self.name}{location}"
+
+
+class SupplierAgreement(models.Model):
+    """SUPP-25, SHF-33. The contract behind every shift a supplier fills: no
+    job posting and no work order is made per shift. One is in force on a date.
+    """
+
+    STATUS_WAITING = "waiting"
+    STATUS_PUBLISHED = "published"
+    STATUS_ENDED = "ended"
+
+    STATUS_CHOICES = [
+        (STATUS_WAITING, "Waiting to be published"),
+        (STATUS_PUBLISHED, "Published"),
+        (STATUS_ENDED, "Ended"),
+    ]
+
+    supplier = models.ForeignKey(Supplier, on_delete=models.CASCADE, related_name="agreements")
+    number = models.CharField(max_length=64, unique=True)
+    name = models.CharField(max_length=255)
+    valid_from = models.DateField()
+    valid_to = models.DateField(null=True, blank=True)
+    currency = models.CharField(max_length=3, default="CAD")
+    file_name = models.CharField(max_length=255, blank=True)
+    status = models.CharField(max_length=16, choices=STATUS_CHOICES, default=STATUS_PUBLISHED, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["supplier__name", "-valid_from"]
+
+    def __str__(self):
+        return f"{self.number} {self.supplier}"
+
+
+class SupplierAgreementLine(models.Model):
+    """SUPP-26, SUPP-27. A role the supplier provides, where, and its rate.
+
+    Where it applies is one site, or a province, or a country. Levv uses the
+    most specific line for a shift's site. A line with no rate is allowed.
+    """
+
+    agreement = models.ForeignKey(SupplierAgreement, on_delete=models.CASCADE, related_name="lines")
+    role = models.ForeignKey("RoleDefinition", on_delete=models.PROTECT, related_name="agreement_lines")
+    site = models.ForeignKey(Site, null=True, blank=True, on_delete=models.PROTECT, related_name="agreement_lines")
+    state_province = models.CharField(max_length=100, blank=True)
+    country = models.CharField(max_length=2, blank=True)
+    bill_rate = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    holiday_rate = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    overtime_multiple = models.DecimalField(max_digits=4, decimal_places=2, default=1.5)
+
+    class Meta:
+        ordering = ["role__name", "id"]
+
+    @property
+    def where_label(self):
+        if self.site_id:
+            return self.site.name
+        if self.state_province:
+            return f"All sites in {self.state_province}"
+        if self.country:
+            return "All sites"
+        return "All sites"
+
+    def __str__(self):
+        return f"{self.agreement.number}: {self.role} @ {self.where_label}"

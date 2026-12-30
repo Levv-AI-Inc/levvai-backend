@@ -61,6 +61,13 @@ TENANT_APPS = [
     "apps.policies",
     "apps.rates",
     "apps.workorders",
+    # Tenant configuration (skin, modules, words, roles, rules) and the
+    # product areas it switches on. See tenants/README.md.
+    "apps.tenancy",
+    "apps.people",
+    "apps.notifications",
+    "apps.workforce",
+    "apps.shifts",
 ]
 
 INSTALLED_APPS = SHARED_APPS + TENANT_APPS
@@ -129,6 +136,13 @@ USE_TZ = True
 
 STATIC_URL = "/static/"
 STATIC_ROOT = env("DJANGO_STATIC_ROOT", str(BASE_DIR / "staticfiles"))
+
+# Uploaded files (a worker's proofs). Local disk unless a storage is set up.
+MEDIA_URL = "/media/"
+MEDIA_ROOT = env("DJANGO_MEDIA_ROOT", str(BASE_DIR / "media"))
+
+# Tenant packs: one folder per tenant skin, read by apps.tenancy.packs.
+TENANT_PACKS_DIR = Path(env("TENANT_PACKS_DIR", str(BASE_DIR / "tenants")))
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

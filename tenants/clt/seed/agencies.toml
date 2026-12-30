@@ -1,0 +1,108 @@
+# CLT's four agency partners: the supplier record of the product, with CLT's
+# words. Made up. One agreement each is the contract behind every shift
+# (SHF-33): Support worker, all Ontario sites, CA$38.00 an hour.
+# site_order: the agency's place at each site, 1 = the site's usual agency (SUPP-42).
+
+[[agencies]]
+code = "SUP-00031"
+name = "Northline Staffing"
+legal_name = "Northline Staffing Inc."
+owner = "Jessica Alvarez"
+vendor_reference = "V-20417"
+licence_number = "THA-ON-104871"
+licence_valid_until = "+365d"
+insurance_valid_until = "+180d"
+after_hours_phone = "416-555-0140"
+payment_terms_days = 30
+invoice_frequency = "weekly"
+invoice_creator = "supplier"
+site_order = { "SITE-001" = 1, "SITE-002" = 2, "SITE-003" = 2, "SITE-004" = 3 }
+contacts = [
+  { first_name = "Rita", last_name = "Gomez", email = "rita.gomez@northline.levvai.test", title = "Staffing coordinator" },
+]
+[agencies.agreement]
+number = "AGR-2026-004"
+name = "Northline Staffing: support workers, 2026 to 2028"
+valid_from = "-270d"
+valid_to = "+460d"
+currency = "CAD"
+file = "Northline agreement 2026.pdf"
+lines = [{ role = "JR-1001", province = "ON", rate = 38.00 }]
+
+[[agencies]]
+code = "SUP-00032"
+name = "Harbour Workforce"
+legal_name = "Harbour Workforce Solutions Ltd."
+owner = "Jessica Alvarez"
+vendor_reference = "V-20418"
+licence_number = "THA-ON-099312"
+licence_valid_until = "+300d"
+insurance_valid_until = "+150d"
+after_hours_phone = "416-555-0150"
+payment_terms_days = 45
+invoice_frequency = "monthly"
+invoice_creator = "supplier"
+site_order = { "SITE-001" = 2, "SITE-002" = 1, "SITE-003" = 1, "SITE-004" = 4 }
+contacts = [
+  { first_name = "Daniel", last_name = "Kwan", email = "daniel.kwan@harbour.levvai.test", title = "Account manager" },
+]
+[agencies.agreement]
+number = "AGR-2026-005"
+name = "Harbour Workforce: support workers, 2026 to 2028"
+valid_from = "-240d"
+valid_to = "+490d"
+currency = "CAD"
+file = "Harbour agreement 2026.pdf"
+lines = [{ role = "JR-1001", province = "ON", rate = 38.00 }]
+
+[[agencies]]
+code = "SUP-00033"
+name = "CareBridge Personnel"
+legal_name = "CareBridge Personnel Corp."
+owner = "Jessica Alvarez"
+vendor_reference = "V-20419"
+licence_number = "THA-ON-110245"
+licence_valid_until = "+400d"
+insurance_valid_until = "+200d"
+after_hours_phone = "416-555-0160"
+payment_terms_days = 30
+invoice_frequency = "biweekly"
+invoice_creator = "supplier"
+site_order = { "SITE-001" = 3, "SITE-002" = 4, "SITE-003" = 3, "SITE-004" = 1 }
+contacts = [
+  { first_name = "Sofia", last_name = "Marquez", email = "sofia.marquez@carebridge.levvai.test", title = "Branch manager" },
+]
+[agencies.agreement]
+number = "AGR-2026-006"
+name = "CareBridge Personnel: support workers, 2026 to 2028"
+valid_from = "-200d"
+valid_to = "+530d"
+currency = "CAD"
+file = "CareBridge agreement 2026.pdf"
+lines = [{ role = "JR-1001", province = "ON", rate = 38.00 }]
+
+[[agencies]]
+code = "SUP-00034"
+name = "Lakeshore Relief"
+legal_name = "Lakeshore Relief Staffing Inc."
+owner = "Jessica Alvarez"
+vendor_reference = "V-20420"
+licence_number = "THA-ON-087654"
+licence_valid_until = "+250d"
+insurance_valid_until = "+120d"
+after_hours_phone = "416-555-0170"
+payment_terms_days = 30
+invoice_frequency = "weekly"
+invoice_creator = "supplier"
+site_order = { "SITE-001" = 4, "SITE-002" = 3, "SITE-003" = 4, "SITE-004" = 2 }
+contacts = [
+  { first_name = "Owen", last_name = "Fraser", email = "owen.fraser@lakeshore.levvai.test", title = "Scheduling coordinator" },
+]
+[agencies.agreement]
+number = "AGR-2026-007"
+name = "Lakeshore Relief: support workers, 2026 to 2028"
+valid_from = "-180d"
+valid_to = "+550d"
+currency = "CAD"
+file = "Lakeshore agreement 2026.pdf"
+lines = [{ role = "JR-1001", province = "ON", rate = 38.00 }]

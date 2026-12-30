@@ -1,0 +1,88 @@
+# CLT's people who sign in (PPL-01, PPL-03, PPL-11, PPL-14). Made up.
+# The names follow the screens (Amara Okafor, Tom Becker). Your Key Users tab
+# uses Sarah Thompson and Jessica for the same two roles: one set is loaded.
+# role is the product's membership role; the company's name for it comes from
+# tenant.toml [[roles]].
+
+[[users]]
+first_name = "Morgan"
+last_name = "Ellis"
+email = "admin@clt.levvai.test"
+title = "Systems administrator"
+role = "admin"
+
+[[users]]
+first_name = "Tom"
+last_name = "Becker"
+email = "tom.becker@clt.levvai.test"
+title = "Scheduler"
+role = "manager"
+teams = ["scheduling"]
+
+[[users]]
+first_name = "Jessica"
+last_name = "Alvarez"
+email = "jessica.alvarez@clt.levvai.test"
+title = "Scheduling lead"
+role = "manager"
+teams = ["scheduling"]
+
+[[users]]
+first_name = "Ravi"
+last_name = "Menon"
+email = "ravi.menon@clt.levvai.test"
+title = "Scheduler"
+role = "manager"
+teams = ["scheduling"]
+
+[[users]]
+first_name = "Chloe"
+last_name = "Tremblay"
+email = "chloe.tremblay@clt.levvai.test"
+title = "Scheduler"
+role = "manager"
+teams = ["scheduling"]
+
+# A supervisor has one primary site and can have more (PPL-11).
+[[users]]
+first_name = "Amara"
+last_name = "Okafor"
+email = "amara.okafor@clt.levvai.test"
+title = "Program supervisor"
+role = "business"
+primary_site = "SITE-001"
+sites = ["SITE-001", "SITE-003"]
+
+[[users]]
+first_name = "Ruth"
+last_name = "Adeyemi"
+email = "ruth.adeyemi@clt.levvai.test"
+title = "Program supervisor"
+role = "business"
+primary_site = "SITE-002"
+sites = ["SITE-002"]
+
+[[users]]
+first_name = "Michael"
+last_name = "Okoro"
+email = "michael.okoro@clt.levvai.test"
+title = "Program supervisor"
+role = "business"
+primary_site = "SITE-004"
+sites = ["SITE-004"]
+
+[[users]]
+first_name = "Helen"
+last_name = "Park"
+email = "helen.park@clt.levvai.test"
+title = "Accounts payable"
+role = "finance"
+
+# Levv's own team: the only account that can switch a part on or off (CMP-16).
+[[users]]
+first_name = "Levv"
+last_name = "Support"
+email = "support@levvai.test"
+title = "Levv customer team"
+role = "admin"
+levv_staff = true

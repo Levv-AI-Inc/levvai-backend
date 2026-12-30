@@ -211,10 +211,12 @@ class WorkerProfile(models.Model):
 class WorkerEngagement(models.Model):
     TYPE_WORK_ORDER = "work_order"
     TYPE_SOW = "sow"
+    TYPE_SHIFT_COVER = "shift_cover"
 
     TYPE_CHOICES = [
         (TYPE_WORK_ORDER, "Work Order"),
         (TYPE_SOW, "SOW"),
+        (TYPE_SHIFT_COVER, "Shift cover"),
     ]
 
     STATUS_INVITED = "invited"
@@ -244,6 +246,9 @@ class WorkerEngagement(models.Model):
     work_order_number = models.CharField(max_length=64, blank=True)
     sow_id = models.PositiveBigIntegerField(null=True, blank=True, db_index=True)
     sow_number = models.CharField(max_length=64, blank=True)
+    # Shift cover: the tenant's worker record (workforce.Worker) this sign-in
+    # belongs to. Cross-schema, so an id and not a foreign key.
+    worker_record_id = models.PositiveBigIntegerField(null=True, blank=True, db_index=True)
     supplier_id = models.PositiveBigIntegerField(null=True, blank=True)
     supplier_name = models.CharField(max_length=255, blank=True)
     client_name = models.CharField(max_length=255, blank=True)
@@ -279,7 +284,8 @@ class WorkerEngagement(models.Model):
                 | (
                     Q(engagement_type="sow")
                     & (Q(sow_id__isnull=False) | ~Q(sow_number=""))
-                ),
+                )
+                | (Q(engagement_type="shift_cover") & Q(worker_record_id__isnull=False)),
                 name="worker_engagement_requires_reference",
             ),
         ]
@@ -297,6 +303,9 @@ class WorkerEngagement(models.Model):
         elif self.engagement_type == self.TYPE_SOW:
             if not self.sow_id and not self.sow_number:
                 raise ValidationError({"sow_id": "SOW engagement requires a SOW reference."})
+        elif self.engagement_type == self.TYPE_SHIFT_COVER:
+            if not self.worker_record_id:
+                raise ValidationError({"worker_record_id": "Shift cover engagement requires a worker record."})
 
         if self.start_date and self.end_date and self.end_date < self.start_date:
             raise ValidationError({"end_date": "End date cannot be earlier than start date."})
@@ -339,7 +348,13 @@ class WorkerInvite(models.Model):
     )
     # Work orders are tenant-schema models, so shared account records retain the
     # tenant-scoped identifier instead of a cross-schema foreign key.
-    work_order_id = models.PositiveBigIntegerField(db_index=True)
+    work_order_id = models.PositiveBigIntegerField(null=True, blank=True, db_index=True)
+    # ONB-02, ONB-16. An invite for a supplier's new shift-cover worker names
+    # the tenant's worker record instead of a work order, and locks after too
+    # many wrong dates of birth.
+    worker_record_id = models.PositiveBigIntegerField(null=True, blank=True, db_index=True)
+    failed_attempts = models.PositiveSmallIntegerField(default=0)
+    locked_at = models.DateTimeField(null=True, blank=True)
     email = models.EmailField()
     token = models.CharField(
         max_length=128,
