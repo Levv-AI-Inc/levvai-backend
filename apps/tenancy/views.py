@@ -1,4 +1,5 @@
-from django.db import transaction
+from django.db import connection, transaction
+from django_tenants.utils import get_public_schema_name
 from rest_framework import status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
@@ -7,7 +8,7 @@ from rest_framework.views import APIView
 from apps.audit.services import activity_for, record_activity, serialize_activity
 from apps.people.services import get_team, team_hours_label, team_is_open
 from apps.tenancy.access import COMPANY_ONLY, IsTenantViewer, viewer_for
-from apps.tenancy.catalog import FIELD_GROUPS, MENU_ITEMS, MENU_SECTIONS, MODULES, RESOURCES, SIDE_WORKER
+from apps.tenancy.catalog import DEFAULT_TERMS, FIELD_GROUPS, MENU_ITEMS, MENU_SECTIONS, MODULES, RESOURCES, SIDE_WORKER
 from apps.tenancy.models import AccessRole, PolicySetting, TenantModule
 from apps.tenancy.services import enabled_modules, get_profile, module_label, policy, term, terms
 
@@ -79,6 +80,10 @@ class TenantConfigView(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request):
+        if connection.schema_name == get_public_schema_name():
+            # The shared schema has no tenant tables: the plain Levv look.
+            words = {key: {"singular": s, "plural": p} for key, (s, p) in DEFAULT_TERMS.items()}
+            return Response({"tenant": {"name": "Levv", "skin": "default", "configured": False}, "terms": words})
         payload = {"tenant": _tenant_block(request), "terms": terms()}
         viewer = viewer_for(request)
         if viewer is None:
